@@ -65,7 +65,7 @@ async function pollDevice(device) {
   }
   const took = Date.now() - startedAt;
 
-  if (error || !metrics) {
+  if (error || !metrics || metrics.ok === false) {
     await forwarder.sendEvent('telemetry', {
       device_id: device.id, device_name: device.name, kind: 'ups',
       ts: Date.now(), ok: false, error: error || 'no metrics', took_ms: took,

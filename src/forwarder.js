@@ -7,7 +7,7 @@ const http = axios.create({
   baseURL: cfg.cflexUrl,
   timeout: 15000,
   headers: {
-    Authorization: 'Bearer ' + cfg.cflexToken,
+    'X-Probe-Key': cfg.cflexToken,
     'X-Probe-Id': cfg.probeId,
     'X-Tenant-Id': cfg.tenantId,
     'Content-Type': 'application/json',
